@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.*;
 
 class BakeryService {
@@ -19,7 +20,7 @@ class BakeryService {
         this.random = new Random();
 //entitati predefinite
         sef = new Sef("Gună Adriana Nicoleta", "parola");
-        listaAngajati.put("12345678", new Vanzator("Ana", "12345678"));
+        listaAngajati.put("12345678", new Vanzator("Ana", "12345678", LocalDate.of(2024, 3,20)));
         creazaMeniuPredefinit();
     }
 
@@ -43,21 +44,54 @@ class BakeryService {
     }
 
 //metode pt utilizatori
+    //---client
 
-    public String loginSauCreareClient (String telefon, String nume){
+    public void loginSauCreareClient (String telefon, String nume){
         if(listaClienti.containsKey(telefon)){
-            return "Contul dvs. este OK.";
+            System.out.println("\n✨Contul dvs. este OK.\n");
         }else{
             Client clientNou = new Client(nume, telefon);
             listaClienti.put(telefon, clientNou);
-            return "Acum sunteți client fidel!";
+            System.out.println("\n✨Acum sunteți client fidel!\n");
         }
     }
 
-    public boolean loginVanzator(String nume){
-        return listaClienti.containsKey(nume);
+    public boolean existaClient(String nrTelefon){
+        return listaClienti.containsKey(nrTelefon);
     }
 
+    public Client getClient(String nrTelefon){
+        if(listaClienti.containsKey(nrTelefon)){
+            return listaClienti.get(nrTelefon);
+        }else{
+            System.out.println("Acest număr de telefon nu aparține unui cont!");
+            return null;
+        }
+    }
+
+    //---vanzator
+    public boolean loginVanzator(String cnp){
+        return listaAngajati.containsKey(cnp);
+    }
+
+    public String getNumeVanzator(String cnp){
+        if (listaAngajati.containsKey(cnp)) {
+            return listaAngajati.get(cnp).nume;
+        }else{
+            return "❌ CNP inexistent în baza de date a angajaților! Mai încercați.\n";
+        }
+    }
+
+    public Vanzator getVanzator(String cnp){
+        if(loginVanzator(cnp)) {
+            return listaAngajati.get(cnp);
+        }else{
+            System.out.println("Acest CNP nu aparține niciunui vânzător!");
+            return null;
+        }
+    }
+
+    //--sef
     public boolean loginSef (String parola){
         return sef.verificaParola(parola);
     }
@@ -65,8 +99,12 @@ class BakeryService {
     public void angajeazaVanzator(String nume, String cnp){
         if(!listaAngajati.containsKey(cnp)){
             listaAngajati.put(cnp, new Vanzator(nume, cnp));
+            System.out.println("\nSucces la brutărie, " + nume + "!");
+        }else{
+            System.out.println("\nAceastă persoană este deja angajată!");
         }
     }
+
 
 //generare comanda random pentru vanzator
 

@@ -3,7 +3,7 @@ class Sef extends Persoana {
     //boolean isLogged;
     private String parola;
 
-    public Sef(String nume, String parola) {
+    protected Sef(String nume, String parola) {
         super(nume);
         this.parola = parola;
     }
