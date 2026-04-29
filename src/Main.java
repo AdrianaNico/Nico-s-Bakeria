@@ -130,8 +130,8 @@ public class Main {
 //bucla daca nu da suficienti bani
         while (sumaPlatita < total) {
             System.out.printf("❌ Suma insuficientă! Mai trebuie %.2f RON.\n", (total - sumaPlatita));
-            System.out.print("Introduceți suma platită: ");
-            sumaPlatita = scanner.nextDouble(); // cerem iar banii
+            System.out.print("Introduceți restul: ");
+            sumaPlatita += scanner.nextDouble(); // adaugam restul de bani platiti
         }
 
 
@@ -259,8 +259,59 @@ public class Main {
 
 
     private static void ruleazaSef(BakeryService brutarie, Scanner scanner){
-        System.out.println("Introduceți parola: ");
+        System.out.println("\n--- 💼 INTERFAȚĂ ȘEF ---");
+        System.out.println("Introduceți parola pentru a vă loga(sau 0 pentru a ieși): ");
+        boolean sefLogged = false;
+//ne asiguram ca seful este cel care se logheaza
+        while(!sefLogged){
+            String parola = scanner.next();
+            if( parola.equals("0")){
+                System.out.println("\nIeșire din interfața șefului...");
+                return;
+            }
+            sefLogged = brutarie.loginSef(parola);
 
+            if(!sefLogged){
+                System.out.print("❌ Parolă incorectă! Mai încercați (sau 0 pentru a ieși): ");
+            }else{
+                System.out.println("✅ Logare reușită!");
+            }
+
+        }
+
+        boolean interfataSef = true;
+
+        while(interfataSef){
+            System.out.println("\nAlegeți Acțiunea:");
+            System.out.println("1. Angajează vânzător nou");
+            System.out.println("0. Ieșire");
+            System.out.print("Opțiune: ");
+
+            int optiune = scanner.nextInt();
+
+            switch (optiune){
+                case 1:
+                    angajeazaVanzatorNou(brutarie, scanner);
+                    break;
+                case 0:
+                    interfataSef = false;
+                    System.out.println("\nLa revedere, Șefu'!💼");
+                    break;
+                default:
+                    System.out.println("Opțiune invalidă! Alege altceva.");
+            }
+        }
+    }
+
+    private static void angajeazaVanzatorNou(BakeryService brutarie, Scanner scanner){
+        System.out.println("\n--- 📝 ANGAJARE VÂNZĂTOR ---");
+        System.out.print("Introduceți numele noului angajat: ");
+        String nume = scanner.next();
+
+        System.out.print("Introduceți CNP-ul noului angajat: ");
+        String cnp = scanner.next();
+
+        brutarie.angajeazaVanzator(nume, cnp);
     }
 }
 
@@ -274,17 +325,19 @@ public class Main {
 //OK afisam detaliile contului:
 //---intrebam daca are cont si logam sau creem cont, APOI afisam contul din client
 
-//---adaugam puncte de fidelitate pentru comanda random
-
 //----ruleaza vanzator:
 //OK verificam daca exista in lista de vanzatori
 //OK daca da, atunci poate sa aleaga(switch) sa primeasca un client( genereaza client random) sau sa iasa.
 
 //OK de adaugat data angajarii vanzator
-//de facut cnp ul/parola invizibila(vanzator si sef)->UI
 
-
-
+//OK
 //----ruleaza sef
 // verificam dac este seful pe bune(daca stie parola) -loginsef in brutarie
 //el poate sa angajeze - brutarie angajeaza vanzator
+
+
+
+//---adaugam puncte de fidelitate pentru comanda random
+// de facut cnp ul/parola invizibila(vanzator si sef)->UI
+//da afara un vanzator
