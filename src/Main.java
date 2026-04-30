@@ -4,6 +4,11 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+
+
+    //----deschidem baza de date
+        DatabaseConfiguration.getDatabaseConfiguration();
+
         BakeryService brutarie = new BakeryService();
         Scanner scanner = new Scanner(System.in);
 
