@@ -7,7 +7,7 @@ public class Main {
 
 
     //----deschidem baza de date
-        DatabaseConfiguration.getDatabaseConfiguration();
+        DatabaseConnection.getDatabaseConnection();
 
         BakeryService brutarie = new BakeryService();
         Scanner scanner = new Scanner(System.in);
